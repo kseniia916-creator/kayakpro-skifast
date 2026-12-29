@@ -1,0 +1,201 @@
+/* Токены. Единственное место в проекте, где допустимы сырые значения.
+   Имена = имена в docs/design-system.md → Токены. Значения сняты с концепта A (зафиксирован 23.12.2026).
+   Новое значение – сначала сюда и в базу, потом в правило. */
+:root {
+  /* Цвет: снят с кадра – сумерки за окном, снег, один голубой акцент. deep – тот же голубой для тонких линий на светлом */
+  --color-bg-page: #f7f6f4;
+  --color-bg-sheet: #dee3e8;
+  --color-bg-dark: #1c1c2e;
+  --color-bg-elevated: #2a2b43;
+  --color-fg: #191a24;
+  --color-fg-muted: #4a4b5e;
+  --color-fg-on-dark: #f7f6f4;
+  --color-fg-muted-on-dark: #d3d4e4;
+  --color-accent: #66bfed;
+  --color-accent-hover: #85cef3;
+  --color-accent-deep: #1a7db3;
+  --color-line: rgb(25 26 36 / 0.16);
+  --color-line-on-dark: rgb(247 246 244 / 0.28);
+
+  /* Затемнения кадра под текстом. Только на видео и фото */
+  --shade-hero: linear-gradient(180deg, rgb(28 28 46 / 0.5), transparent 20%), linear-gradient(0deg, rgb(22 21 34 / 0.9) 5%, rgb(22 21 34 / 0.5) 24%, transparent 44%), radial-gradient(90% 90% at 0 100%, rgb(22 21 34 / 0.8) 20%, transparent 75%);
+  --shade-scene: radial-gradient(120% 95% at 0 100%, rgb(22 21 34 / 0.92) 12%, rgb(22 21 34 / 0.62) 36%, transparent 62%);
+  --shade-july: radial-gradient(75% 70% at 0 100%, rgb(22 21 34 / 0.82) 10%, rgb(22 21 34 / 0.45) 45%, transparent 85%);
+  /* Граница зимы и лета в july: мягкая, чуть наклонная */
+  --mask-season: linear-gradient(100deg, #000 45%, transparent 55%);
+  /* Трос вырезан из зимнего кадра: затемняем до цвета второго троса */
+  --tone-cable: grayscale(1) brightness(0.2);
+  /* Мягкие края видео техники: фон ролика сходится с цветом листа */
+  --mask-film: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 5%, #000 96%, transparent);
+
+  /* Типографика: одна гарнитура, как на сайте Canoe */
+  --font-display: Archivo, system-ui, sans-serif;
+  --font-text: Archivo, system-ui, sans-serif;
+  --fw-text: 400;
+  --fw-display: 500;
+  --fw-nav: 550;
+  --fw-strong: 600;
+  --fw-btn: 650;
+  --fw-active: 700;
+
+  /* Шкала кеглей: классы в base.css ссылаются только сюда */
+  --fs-display-xxl: clamp(40px, 6.95vw, 136px);
+  --fs-display-xl: clamp(40px, 5.9vw, 118px);
+  /* Вывеска в close: два слова столбиком на стене слева от окна. Кегль – меньшее из двух: по ширине стены до рамы и по высоте экрана */
+  --fs-display-sign: clamp(44px, min(calc((min(80vw - var(--h-screen) * 0.626, 44.8vw) - 88px) / 2.9), calc(var(--h-screen) * 0.24 - 22px)), 280px);
+  --fs-display-l: clamp(38px, 5.2vw, 84px);
+  --fs-display-s: clamp(32px, 3.6vw, 56px);
+  --fs-title-l: clamp(26px, 2.6vw, 42px);
+  --fs-title-m: clamp(24px, 2.1vw, 32px);
+  --fs-title-xxs: 16px;
+  --fs-body-l: clamp(18px, 1.4vw, 21px);
+  --fs-body-m: 18px;
+  --fs-body-scene: 18px;
+  --fs-body-s: 16px;
+
+  --lh-display: 0.92;
+  --lh-caps: 0.84; /* заголовки заглавными, как на Canoe */
+  --lh-display-l: 0.96;
+  --lh-title: 1.08;
+  --lh-body: 1.5;
+  --lh-body-tight: 1.4;
+  --lh-body-scene: 1.5;
+  --ls-display: -0.04em;
+  --ws-caps: 0.06em; /* в плотном капсе слова слипаются, пробел чуть шире */
+  --ls-title: -0.03em;
+  --ls-body: 0;
+
+  /* Ширина текста */
+  --measure-lead: 32em;
+  --measure-text: 25em;
+  --measure-scene: 8.4em;
+  --measure-answer: 36em;
+
+  /* Сетка: вся ширина окна, кадр от края до края */
+  --container: 100%;
+  --columns: 12;
+  --gutter: 24px;
+  --page-margin: 48px;
+  --page-margin-mobile: 20px;
+
+  /* Отступы: шкала, вертикальный ритм секций – --space-section */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --space-180: 180px;
+  --gap-word: 0.24em; /* пробел между словами вывески, когда они стоят отдельными блоками */
+  --space-section: 108px;
+  --space-section-mobile: 88px;
+  --space-under-bar: 88px;
+
+  /* Размеры: высоты экранов, кнопок и медиа */
+  --h-screen: max(100svh, 660px);
+  --h-drift: calc(var(--h-screen) * 0.18); /* сугроб внизу кадра дома: текст стоит выше него */
+  --h-house: max(var(--h-screen), 160vw); /* высокий кадр дома: телефон и планшет */
+  --h-film-mobile: max(66svh, 430px);
+  --h-through: 420vh;
+  --h-btn: 64px;
+  --h-btn-s: 46px;
+  --w-logo: 132px;
+  --h-view: min(calc(100svh - 130px), 820px);
+  --h-view-mobile: 50svh;
+  --h-plan: min(calc(100svh - 330px), 600px);
+  --size-tick: 24px;
+  /* Видео гонки, когда текст под ним: уменьшается, чтобы кнопка поместилась на экран */
+  --w-race: min(100%, max(220px, calc((100svh - 544px) * 1.778)));
+  --w-race-short: min(100%, max(220px, calc((100svh - 460px) * 1.778)));
+  --w-stroke: min(100%, calc((100svh - 220px) * 0.963));
+  --w-stroke-min: min(100%, 520px);
+  --w-arrow: 22px;
+  --h-arrow: 12px;
+  --shift-arrow: 8px;
+
+  /* Линии */
+  --line-s: 2px;
+  --line-m: 3px;
+  --line-l: 5px;
+  --underline-near: 6px;
+  --underline-far: 10px;
+
+  /* Радиусы: почти прямые, как рама тренажёра и планшет */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-round: 50%;
+
+  /* Иконки: рисуются маской и фоном, цвет берут из текста */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 6h20M15 1l5 5-5 5'/%3E%3C/svg%3E");
+  --icon-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f7f6f4' stroke-width='1.6'/%3E%3C/svg%3E");
+  --icon-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23191a24' stroke-width='1.6'/%3E%3C/svg%3E");
+  --icon-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11' fill='none' stroke='%23191a24' stroke-width='2.4'%3E%3Cpath d='M1 5.5l4 4 8-8.5'/%3E%3C/svg%3E");
+  --w-chevron: 10px;
+  --w-tick: 14px;
+
+  /* Движение: см. docs/motion.md */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-season: cubic-bezier(0.4, 0.1, 0.2, 1);
+  --ease-sharp: cubic-bezier(0.9, 0, 0.1, 1);
+  --dur-300: 300ms;
+  --dur-450: 450ms;
+  --dur-lamp: 900ms;
+  --dur-season: 1500ms;
+  --reveal-y: 24px;
+
+  /* Слои */
+  --z-behind: -1;
+  --z-scene: 0;
+  --z-content: 1;
+  --z-race: 2;
+  --z-snow: 1;
+  --z-offer: 2;
+  --z-cable: 3;
+  --z-scene-title: 4;
+  --z-header: 20;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --shade-hero: linear-gradient(180deg, rgb(28 28 46 / 0.5), transparent 18%), linear-gradient(0deg, #1c1c2e 6%, rgb(28 28 46 / 0.72) 24%, transparent 46%);
+    --fs-display-xxl: clamp(30px, 10.2vw, 76px);
+    --fs-display-xl: clamp(38px, 12vw, 76px);
+    --fs-body-scene: 17px;
+    --lh-body-scene: 1.4;
+    --space-under-bar: 76px;
+    --h-btn: 56px;
+    --h-plan: 440px;
+    --h-btn-s: 44px;
+    --w-logo: 88px;
+  }
+}
+
+/* Высокий кадр дома: слова одной строкой над козырьком */
+@media (max-width: 1100px), (max-aspect-ratio: 7/5) {
+  :root { --fs-display-sign: 15.2vw; }
+}
+
+/* Низкие телефоны: закреплённая сцена должна поместиться целиком */
+@media (max-width: 768px) and (max-height: 760px) {
+  :root {
+    --fs-title-l: 21px;
+    --fs-body-scene: 16px;
+    --lh-body-scene: 1.32;
+    --space-under-bar: 72px;
+    --h-btn: 48px;
+  }
+}
+
+/* Без движения: переходы мгновенные */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-300: 0ms; --dur-450: 0ms; }
+}
+.is-static { --dur-300: 0ms; --dur-450: 0ms; }

@@ -1,0 +1,74 @@
+/* Компоненты: всё, что повторилось дважды, и шапка сайта. Описание – docs/design-system.md → Компоненты. */
+
+/* Кнопка. Hover «толчок»: кнопка сдвигает поля, стрелка уезжает вперёд, как лыжа после отталкивания */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-16);
+  min-height: var(--h-btn); padding-inline: var(--space-28);
+  background: var(--color-accent); color: var(--color-fg); border-radius: var(--radius-s);
+  font-weight: var(--fw-btn); line-height: 1; white-space: nowrap;
+  transition: background var(--dur-300), padding var(--dur-450) var(--ease-out);
+}
+.btn--go::after {
+  content: ""; flex: none; width: var(--w-arrow); height: var(--h-arrow); background: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat;
+  transition: transform var(--dur-450) var(--ease-out);
+}
+.btn--s { min-height: var(--h-btn-s); padding-inline: var(--space-24); }
+@media (hover: hover) {
+  .btn:hover { background: var(--color-accent-hover); }
+  .btn--go:hover { padding-inline: var(--space-32) var(--space-24); }
+  .btn--go:hover::after { transform: translateX(var(--shift-arrow)); }
+}
+
+/* Тихая ссылка: стоит рядом с кнопкой и не спорит с ней */
+.link { font-weight: var(--fw-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--underline-near); transition: text-underline-offset var(--dur-300) var(--ease-out); }
+.link:hover { text-underline-offset: var(--underline-far); }
+
+/* Отметка выбора: круг – одно из нескольких, квадрат – дополнение */
+.tick {
+  appearance: none; flex: none; width: var(--size-tick); height: var(--size-tick); cursor: pointer;
+  border: var(--line-s) solid var(--color-fg); border-radius: var(--radius-s); background: transparent center / var(--w-tick) no-repeat;
+  transition: background-color var(--dur-300), box-shadow var(--dur-300);
+}
+.tick[type="radio"] { border-radius: var(--radius-round); }
+.tick:checked { background-color: var(--color-accent); }
+.tick[type="checkbox"]:checked { background-image: var(--icon-tick); }
+.tick[type="radio"]:checked { box-shadow: inset 0 0 0 var(--space-4) var(--color-bg-page); }
+
+/* Шапка: на первом экране прозрачная, дальше – полоса с ценой и кнопкой (is-past ставит js/ui.js) */
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-header);
+  display: flex; align-items: center; gap: var(--space-32); padding: var(--space-20) var(--page-margin);
+  color: var(--color-fg-on-dark);
+  transition: background var(--dur-450), padding var(--dur-450) var(--ease-out), color var(--dur-450);
+}
+.bar__logo { margin-right: auto; }
+.bar__logo img { width: var(--w-logo); }
+.bar__logo img:last-child { display: none; }
+.bar__nav { display: flex; gap: var(--space-32); font-weight: var(--fw-nav); }
+.bar__nav a:hover { text-decoration: underline; text-underline-offset: var(--underline-near); }
+.bar__buy { display: none; align-items: center; gap: var(--space-20); font-weight: var(--fw-strong); }
+.region { font-weight: var(--fw-nav); }
+.region select {
+  appearance: none; field-sizing: content; border: 0; cursor: pointer;
+  padding: var(--space-8) var(--space-20) var(--space-8) 0;
+  background: var(--icon-chevron-light) right center / var(--w-chevron) no-repeat;
+}
+.region option { color: var(--color-fg); }
+.bar.is-past { background: var(--color-bg-page); color: var(--color-fg); padding-block: var(--space-8); }
+.bar.is-past .bar__logo img:first-child { display: none; }
+.bar.is-past .bar__logo img:last-child { display: block; }
+.bar.is-past .bar__buy { display: flex; }
+.bar.is-past.is-buying .bar__buy { display: none; }
+.bar.is-past .region select { background-image: var(--icon-chevron-dark); }
+
+/* Планшет: на полосе с ценой меню не помещается, кнопка важнее */
+@media (max-width: 1000px) { .bar.is-past .bar__nav { display: none; } }
+@media (max-width: 768px) {
+  .btn { padding-inline: var(--space-24); }
+  .btn--s { padding-inline: var(--space-12); }
+  .bar { gap: var(--space-8); padding: var(--space-16) var(--page-margin-mobile); }
+  .bar__nav, .bar__buy span { display: none; }
+  .region { min-width: 0; }
+  .region select { max-width: 100%; text-overflow: ellipsis; }
+}

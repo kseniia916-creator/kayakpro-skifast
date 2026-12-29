@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkiFast – ski every day, snow or no snow</title>
+  <meta name="description" content="SkiFast is a ski ergometer for real poling technique at home. Double pole, single pole, with ErgVerse racing on your tablet.">
+
+  <!-- Шрифт: одна гарнитура, как на сайте Canoe (docs/design-system.md → Типографика) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&amp;display=swap">
+
+  <!-- Обложка первого экрана видна раньше видео -->
+  <link rel="preload" as="image" href="assets/img/hero.jpg" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="assets/img/hero-mobile.jpg" media="(max-width: 768px)">
+
+  <!-- Стили: порядок важен – токены → база → компоненты → секции. Перед выкладкой поднять ?v=N -->
+  <link rel="stylesheet" href="styles/tokens.css?v=19">
+  <link rel="stylesheet" href="styles/base.css?v=12">
+  <link rel="stylesheet" href="styles/components.css?v=8">
+  <link rel="stylesheet" href="styles/sections.css?v=15">
+
+  <!-- Движение: GSAP + ScrollTrigger + SplitText, плавный скролл – Lenis. Версии закреплены, см. LOG.md -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+</head>
+<body>
+  <header class="bar body-s">
+    <a class="bar__logo" href="#hero" aria-label="SkiFast, back to top">
+      <img src="assets/img/skifast-wordmark-white.svg" width="341" height="108" alt="">
+      <img src="assets/img/skifast-wordmark-ink.svg" width="341" height="108" alt="">
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#ergverse">ErgVerse</a>
+      <a href="#technique">Technique</a>
+      <a href="#fit">Size</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <label class="region">
+      <select aria-label="Region and currency">
+        <option value="eu">Europe, €</option>
+        <option value="uk">UK, £</option>
+        <option value="us">US/world, $</option>
+      </select>
+    </label>
+    <div class="bar__buy">
+      <span class="body-m" data-total>€1,015</span>
+      <a class="btn btn--s" href="#buy">Add to cart</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section--dark">
+      <div class="hero__film">
+        <video autoplay muted loop playsinline poster="assets/img/hero.jpg" data-poster-mobile="assets/img/hero-mobile.jpg" aria-label="A skier training on SkiFast in front of a window with a snowy forest">
+          <source media="(max-width: 768px)" src="assets/video/hero-mobile-av1.mp4?v=4" type='video/mp4; codecs="av01.0.08M.08"'>
+          <source media="(max-width: 768px)" src="assets/video/hero-mobile.mp4?v=4" type="video/mp4">
+          <source src="assets/video/hero-av1.mp4?v=4" type='video/mp4; codecs="av01.0.12M.08"'>
+          <source src="assets/video/hero.mp4?v=4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__copy wrapper grid-12">
+        <h1 class="display-xl caps" data-reveal="lines" data-reveal-on="load" data-reveal-delay="0.15">Ski every day. <span>Snow or no snow.</span></h1>
+        <p class="hero__lead body-l">A ski ergometer for real poling technique at home, with a race waiting on your tablet.</p>
+        <div class="hero__offer" data-reveal="fade" data-reveal-on="load" data-reveal-delay="0.55">
+          <div>
+            <p class="hero__price title-m" data-price="kit">€1,015</p>
+            <p class="title-xxs">SkiFast Ergo with base</p>
+          </div>
+          <a class="btn btn--go" href="#buy">Add to cart</a>
+        </div>
+        <p class="hero__proof">Named a top 10 must-have winter product by Outside magazine</p>
+      </div>
+    </section>
+
+    <section id="technique" class="technique section section--sheet" data-stroke="double">
+      <div class="wrapper grid-12">
+        <h2 class="display-xxl caps" data-reveal="lines">Pull like <span>you’re on snow.</span></h2>
+        <div class="stroke__text">
+          <div class="stroke__switch body-l" role="group" aria-label="Choose a stroke">
+            <button type="button" aria-pressed="true" value="double">Double pole</button>
+            <button type="button" aria-pressed="false" value="single">Single pole</button>
+          </div>
+          <!-- data-cut: начало и конец фазы в секундах видео; первая начинается в конце прошлого гребка -->
+          <ol class="phases" data-for="double" data-reveal="phases">
+            <li class="is-on" data-cut="-0.31 0.1"><h3 class="title-m">Reach</h3><p>Arms high. The boom adjusts to your height and shoulder width.</p></li>
+            <li data-cut="0.1 0.37"><h3 class="title-m">Crunch</h3><p>Your core starts the pull, your arms follow.</p></li>
+            <li data-cut="0.37 0.74"><h3 class="title-m">Drive</h3><p>Hands go past the hips and finish behind you.</p></li>
+            <li data-cut="0.74 1.48"><h3 class="title-m">Glide</h3><p>The flywheel runs on while you rise. Set the resistance from 0 to 9.</p></li>
+          </ol>
+          <ol class="phases" data-for="single">
+            <li><h3 class="title-m">One arm drives</h3><p>It pulls all the way past the hip.</p></li>
+            <li><h3 class="title-m">The other reaches</h3><p>It is already high for the next pull.</p></li>
+            <li><h3 class="title-m">Left, right, left</h3><p>The rhythm of classic skiing, on the same machine.</p></li>
+          </ol>
+        </div>
+        <div class="stroke__film">
+          <video data-for="double" data-src="assets/video/stroke.mp4" poster="assets/img/stroke.jpg" width="1040" height="1080" muted loop playsinline autoplay preload="none" aria-label="Side view of one full double pole pull on SkiFast"></video>
+          <img data-for="single" src="assets/img/single-pole.jpg" width="1040" height="1080" loading="lazy" alt="Side view of single poling: one arm reaches forward, the other finishes behind the hip">
+        </div>
+      </div>
+    </section>
+
+    <section id="ergverse" class="ergverse section--dark" data-reveal="through">
+      <div class="ergverse__stage">
+        <div class="scene">
+          <img class="scene__photo" src="assets/img/tablet-scene.jpg?v=4" width="2200" height="1238" alt="Seen from behind, a skier finishes a pull on SkiFast. The tablet on the machine shows an ErgVerse ski race">
+          <img class="scene__near" src="assets/img/tablet-near.webp?v=4" width="2400" height="1350" alt="">
+          <img class="scene__cable" src="assets/img/tablet-cable.webp" width="2200" height="1238" alt="">
+          <h2 class="display-l caps wrapper"><span>On ErgVerse, your trail has other skiers on it.</span></h2>
+        </div>
+        <div class="race wrapper grid-12">
+          <div class="race__text body-scene">
+            <div>
+              <h3 class="title-l">Race the field</h3>
+              <p class="muted">From 500 m sprints to 5 km, with drafting and relays.</p>
+            </div>
+            <div>
+              <h3 class="title-l">Ski the famous ones</h3>
+              <p class="muted">Sälen to Mora is 90 km. Take it one evening at a time.</p>
+            </div>
+            <div>
+              <h3 class="title-l">Train to a number</h3>
+              <p class="muted">Set your intervals, or chase a ghost pacer.</p>
+            </div>
+            <div class="race__buy">
+              <p class="muted">Runs in the browser, with no account needed. Tablet holder sold separately, <span data-price="holder">€80</span>.</p>
+              <a class="link body-m" href="https://ergverse.com/" target="_blank" rel="noopener">Try ErgVerse</a>
+              <a class="btn btn--go body-m" href="#buy">Add to cart</a>
+            </div>
+          </div>
+          <video class="race__screen" width="1920" height="1080" muted loop playsinline preload="none" poster="assets/img/ergverse-ski.webp" data-poster-mobile="assets/img/ergverse-ski-mobile.webp" aria-label="An ErgVerse ski race: a group of skiers double poling through a snowy village, with time, distance left, pace, watts and stroke rate on screen">
+            <source media="(max-width: 768px)" src="assets/video/ergverse-ski-mobile-av1.mp4?v=4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source media="(max-width: 768px)" src="assets/video/ergverse-ski-mobile.mp4?v=4" type="video/mp4">
+            <source src="assets/video/ergverse-ski-av1.mp4?v=4" type='video/mp4; codecs="av01.0.08M.08"'>
+            <source src="assets/video/ergverse-ski.mp4?v=4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="compare section">
+      <div class="wrapper grid-12">
+        <div class="compare__intro">
+          <h2 class="display-s caps" data-reveal="lines">Next to a Concept2.</h2>
+          <p class="body-l">Both pull against air. The difference is how the machine fits you and your room.</p>
+        </div>
+        <table class="versus">
+          <thead>
+            <tr><td></td><th class="body-l" scope="col">SkiFast</th><th class="body-l muted" scope="col">Concept2 SkiErg</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="body-l">Set to your height</span><span class="muted">Top of the machine on its stand</span></th>
+              <td class="display-s"><span data-in="91 to 103 in">230 to 261 cm</span></td>
+              <td class="display-s muted"><span data-in="85 in">216 cm</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="body-l">Close to the wall</span><span class="muted">Depth when wall mounted</span></th>
+              <td class="display-s"><span data-in="10 in">25 cm</span></td>
+              <td class="display-s muted"><span data-in="16 in">41 cm</span></td>
+            </tr>
+            <!-- Цена Concept2 проверена только для США, поэтому строка видна только в этом регионе -->
+            <tr data-only="us">
+              <th scope="row"><span class="body-l">Less to pay</span><span class="muted">US price with a stand, before delivery</span></th>
+              <td class="display-s" data-price="kit">$860</td>
+              <td class="display-s muted">$1,070</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="compare__source body-s muted">Concept2 figures are from concept2.com, December 2026. Concept2 and SkiErg are trademarks of Concept2, Inc.</p>
+      </div>
+    </section>
+
+    <section id="fit" class="fit section section--sheet">
+      <div class="wrapper grid-12">
+        <div class="fit__text">
+          <h2 class="display-s caps" data-reveal="fade">Takes <span data-in="10 inches">25 cm</span> of your room.</h2>
+          <div>
+            <h3 class="title-m">Check your ceiling</h3>
+            <p>The top slides up and down to suit you. The blue line shows how far.</p>
+          </div>
+          <div>
+            <h3 class="title-m">Leave room to ski</h3>
+            <p>Keep <span data-in="3 ft 3 in">1 m</span> of width and <span data-in="7 ft 10 in">2.4 m</span> of length clear, counting the space behind you.</p>
+          </div>
+        </div>
+        <figure class="plan" data-plan="wall">
+          <div class="plan__drawing">
+            <p class="plan__marks body-s"><span data-in="98 in">250 cm</span><span data-in="87 in">221 cm</span></p>
+            <img src="assets/img/fit-wall.webp" width="1037" height="1827" loading="lazy" alt="Side view of SkiFast fixed to a wall, with the outline of a 180 cm skier holding the handles">
+            <p class="plan__depth body-s" data-in="10 in">25 cm</p>
+          </div>
+          <figcaption>
+            <h3 class="title-m">On the wall</h3>
+            <p><span data-in="23 in">58 cm</span> wide. The floor in front stays free.</p>
+            <a class="link" href="#buy" data-pick="wall">Choose this one</a>
+          </figcaption>
+        </figure>
+        <figure class="plan" data-plan="base">
+          <div class="plan__drawing">
+            <p class="plan__marks body-s"><span data-in="103 in">261 cm</span><span data-in="91 in">230 cm</span></p>
+            <img src="assets/img/fit-base.webp" width="1112" height="1827" loading="lazy" alt="Side view of SkiFast on its base, with the outline of a 180 cm skier standing on the platform">
+            <p class="plan__depth body-s" data-in="59 in">150 cm</p>
+          </div>
+          <figcaption>
+            <h3 class="title-m">On its base</h3>
+            <p><span data-in="31 in">79 cm</span> wide. Nothing to drill.</p>
+            <a class="link" href="#buy" data-pick="kit">Choose this one</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="july" class="july section--dark" data-reveal="season">
+      <div class="july__photo">
+        <img src="assets/img/tablet-scene.jpg?v=4" width="2200" height="1238" loading="lazy" alt="">
+        <img class="july__summer" src="assets/img/july.jpg" width="2200" height="1238" loading="lazy" alt="The same room in July: a green meadow outside the window, a snowy ski race on the tablet, and the skier still pulling">
+        <img class="july__cable" src="assets/img/tablet-cable.webp" width="2200" height="1238" loading="lazy" alt="">
+      </div>
+      <div class="july__copy wrapper grid-12">
+        <h2 class="display-xl caps">July.<br>Still skiing.</h2>
+      </div>
+    </section>
+
+    <section id="buy" class="buy section">
+      <div class="wrapper grid-12">
+        <h2 class="display-s caps" data-reveal="lines">Choose your SkiFast.</h2>
+        <div class="buy__view" data-view="kit">
+          <img data-for="kit" src="assets/img/buy-kit.webp" width="940" height="1446" loading="lazy" alt="SkiFast Ergo on its base">
+          <img data-for="kit-tablet" src="assets/img/buy-kit-tablet.webp" width="940" height="1446" loading="lazy" alt="SkiFast Ergo on its base, with a tablet in the holder">
+          <img data-for="wall" src="assets/img/buy-wall.webp" width="940" height="1446" loading="lazy" alt="SkiFast Ergo fixed to a wall">
+          <img data-for="wall-tablet" src="assets/img/buy-wall-tablet.webp" width="940" height="1446" loading="lazy" alt="SkiFast Ergo fixed to a wall, with a tablet in the holder">
+          <img data-for="base" src="assets/img/buy-base.webp" width="940" height="1446" loading="lazy" alt="SkiFast base with its handrail">
+        </div>
+        <form class="buy__form">
+          <fieldset class="choice">
+            <legend class="visually-hidden">Version</legend>
+            <label><input class="tick" type="radio" name="version" value="kit" checked><span class="title-m">With base</span><span class="title-m" data-price="kit">€1,015</span><span class="muted">Stands on its own, no wall needed.</span></label>
+            <label><input class="tick" type="radio" name="version" value="wall"><span class="title-m">On the wall</span><span class="title-m" data-price="wall">€750</span><span class="muted" data-in="23 in wide, 10 in deep.">58 cm wide, 25 cm deep.</span></label>
+            <label><input class="tick" type="radio" name="version" value="base"><span class="title-m">Base only</span><span class="title-m" data-price="base">€265</span><span class="muted">For a SkiFast you already have.</span></label>
+          </fieldset>
+          <fieldset class="choice choice--extra">
+            <legend class="title-xxs">Add if you like</legend>
+            <label><input class="tick" type="checkbox" name="extra" value="holder"><span>Tablet holder</span><span data-price="holder">€80</span><span class="muted body-s">Keeps your race in front of you. Tablet not included.</span></label>
+            <label><input class="tick" type="checkbox" name="extra" value="pulse"><span>TRACKR heart rate monitor</span><span data-price="pulse">€80</span><span class="muted body-s">Bluetooth and ANT+.</span></label>
+          </fieldset>
+          <label class="buy__place"><span class="title-xxs">Deliver to</span>
+            <select name="place" required><option value="">Choose a country</option></select>
+          </label>
+          <div class="buy__total">
+            <output><span class="title-l" data-total>€1,015</span><span class="muted body-s" data-delivery>Plus delivery to your country.</span></output>
+            <button class="btn btn--go" type="submit">Add to cart</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="faq section section--sheet">
+      <div class="wrapper grid-12">
+        <h2 class="display-s caps" data-reveal="lines">Before you order.</h2>
+        <div class="faq__list">
+          <details name="faq" open>
+            <summary class="title-m">What does delivery cost?</summary>
+            <p>With the base, delivery starts at <span data-from="eu">€200</span> in Europe, <span data-from="uk">£90</span> in the UK and <span data-from="us">$110</span> in the US. <a class="link" href="#buy">Choose your country</a> and the total includes it. Most orders ship within 24 hours, not counting weekends and holidays.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">Do I put it together myself?</summary>
+            <p>Yes, with illustrated instructions for the <a class="link" href="https://skifastergo.com/docs/SkiFast_Mast-assembly.pdf" target="_blank" rel="noopener">mast</a> and the <a class="link" href="https://skifastergo.com/docs/SkiFast_Stand-assembly.pdf" target="_blank" rel="noopener">stand</a>. The wall version hangs on four wall anchors.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">What if it isn’t for me?</summary>
+            <p>You have 14 days from delivery to send it back for a refund, in new condition and in its original packaging. You pay the return shipping. Orders from our UK and US stores carry a 25% restocking fee.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">How long is the warranty?</summary>
+            <p>One full year, bumper to bumper, against manufacturing defects. The console has its own terms.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">What do I need to run ErgVerse?</summary>
+            <p>A browser. Use Chrome, Edge or Opera on a computer, Chrome on Android, or the Bluefy app on an iPhone or iPad.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">What does the console show?</summary>
+            <p>Distance, time, speed, stroke rate, watts and calories, plus your heart rate if you wear a monitor. It also connects over Bluetooth to the KayakPro App, Kinomap and icTrainer.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">Can I pay monthly?</summary>
+            <p>In the US you can, with Affirm. It’s open to US citizens and permanent residents.</p>
+          </details>
+          <details name="faq">
+            <summary class="title-m">We’re a club. Can we get a quote?</summary>
+            <p>Yes. Tell us how many you need and where they’re going: <a class="link" href="mailto:sales@kayakpro.com?subject=SkiFast%20team%20quote">sales@kayakpro.com</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="close" class="close section--dark" data-reveal="evening">
+      <div class="close__photo">
+        <picture>
+          <source media="(max-width: 1100px), (max-aspect-ratio: 7/5)" srcset="assets/img/close-evening-dark-mobile.webp?v=2" width="1080" height="1920">
+          <img src="assets/img/close-evening-dark.webp?v=4" width="2560" height="1440" loading="lazy" alt="">
+        </picture>
+        <picture>
+          <source media="(max-width: 1100px), (max-aspect-ratio: 7/5)" srcset="assets/img/close-evening-mobile.webp?v=3" width="1080" height="1920">
+          <img class="close__lit" src="assets/img/close-evening.webp?v=4" width="2560" height="1440" loading="lazy" alt="A dark timber house on a snowy evening. Behind the lit window, SkiFast stands ready and free">
+        </picture>
+      </div>
+      <div class="close__copy wrapper">
+        <h2 class="display-sign caps"><span>Your</span> <span>turn.</span></h2>
+        <div class="close__offer">
+          <div>
+            <p class="title-m" data-price="kit">€1,015</p>
+            <p class="title-xxs">SkiFast Ergo with base</p>
+          </div>
+          <a class="btn btn--go" href="#buy">Add to cart</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot section--dark body-s">
+    <div class="wrapper">
+      <p>KayakPro USA LLC, 1344 Van Buren St, Hollywood, FL 33019</p>
+      <a class="link" href="mailto:sales@kayakpro.com">sales@kayakpro.com</a>
+      <a class="link" href="tel:+19143105899">+1 914 310 5899</a>
+      <a class="link" href="https://kayakpro.com/shipping.html" target="_blank" rel="noopener">Shipping and returns</a>
+      <a class="link" href="https://www.kayakpro.com/download/" target="_blank" rel="noopener">Manuals</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js?v=11"></script>
+</body>
+</html>
